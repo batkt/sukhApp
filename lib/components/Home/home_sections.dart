@@ -204,8 +204,9 @@ class AdditionalServicesSection extends StatelessWidget {
     {'name': 'камер', 'label': 'Камер', 'icon': CupertinoIcons.videocam},
     {'name': 'лифт', 'label': 'Лифт', 'icon': CupertinoIcons.arrow_up_arrow_down_square},
     {'name': 'зочин', 'label': 'Зочин', 'icon': CupertinoIcons.person_badge_plus},
-    {'name': 'дуудлага', 'label': 'Дуудлага', 'icon': CupertinoIcons.wrench},
-    {'name': 'цэвэрлэгээ', 'label': 'Цэвэрлэгээ', 'icon': CupertinoIcons.sparkles},
+    // Түр нуусан:
+    // {'name': 'дуудлага', 'label': 'Дуудлага', 'icon': CupertinoIcons.wrench},
+    // {'name': 'цэвэрлэгээ', 'label': 'Цэвэрлэгээ', 'icon': CupertinoIcons.sparkles},
     {'name': 'санал', 'label': 'Асуулга', 'icon': CupertinoIcons.chart_bar_square},
     {'name': 'шилэн', 'label': 'Шилэн данс', 'icon': CupertinoIcons.chart_pie},
   ];

@@ -122,6 +122,14 @@ class _ZochinUrikhPageState extends State<ZochinUrikhPage>
 
   Future<void> _loadQuotaStatus() async {
     try {
+      final savedOrgId = await StorageService.getBaiguullagiinId();
+      if (savedOrgId == null ||
+          savedOrgId.isEmpty ||
+          savedOrgId == '698e7fd3b6dd386b6c56a808') {
+        try {
+          await ApiService.getUserProfile(forceRefresh: true);
+        } catch (_) {}
+      }
       final status = await ApiService.fetchZochinQuotaStatus();
 
       if (mounted) {
@@ -286,24 +294,6 @@ class _ZochinUrikhPageState extends State<ZochinUrikhPage>
     if (!_formKey.currentState!.validate()) return;
 
     final targetPlate = _mashiniiDugaarController.text.replaceAll(' ', '').trim().toUpperCase();
-
-    final activePlates = <String>{};
-    for (final g in _activeGuests) {
-      final p = (g['mashiniiDugaar'] ?? g['urisanMashin']?['urisanMashiniiDugaar'] ?? '')
-          .toString()
-          .replaceAll(' ', '')
-          .trim()
-          .toUpperCase();
-      if (p.isNotEmpty) activePlates.add(p);
-    }
-    if (activePlates.contains(targetPlate)) {
-      TopToast.show(
-        context,
-        message: 'Тухайн машин зогсоолд орсон байна.',
-        type: TopToastType.error,
-      );
-      return;
-    }
 
     setState(() => _isLoading = true);
 

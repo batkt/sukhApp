@@ -1138,7 +1138,7 @@ class _AvlagaJagsaaltModal extends StatefulWidget {
 
 class _AvlagaJagsaaltModalState extends State<_AvlagaJagsaaltModal> {
   final TextEditingController _searchCtrl = TextEditingController();
-  int _filterIndex = 0; // 0: Бүгд, 1: Хугацаа хэтэрсэн, 2: Хэтрээгүй
+  int _sortMode = 0; // 0: Анхдагч, 1: Бага → Их, 2: Их → Бага
 
   @override
   void dispose() {
@@ -1154,11 +1154,15 @@ class _AvlagaJagsaaltModalState extends State<_AvlagaJagsaaltModal> {
     final filtered = widget.ailuud.where((item) {
       final toot = '${item['toot'] ?? ''}'.toLowerCase();
       if (q.isNotEmpty && !toot.contains(q)) return false;
-      final khonog = (item['khonog'] as num?)?.toInt() ?? 0;
-      if (_filterIndex == 1 && khonog <= 0) return false;
-      if (_filterIndex == 2 && khonog > 0) return false;
       return true;
     }).toList();
+    if (_sortMode != 0) {
+      filtered.sort((a, b) {
+        final ka = (a['khonog'] as num?)?.toInt() ?? 0;
+        final kb = (b['khonog'] as num?)?.toInt() ?? 0;
+        return _sortMode == 1 ? ka.compareTo(kb) : kb.compareTo(ka);
+      });
+    }
 
     return Container(
       constraints: BoxConstraints(
@@ -1345,22 +1349,20 @@ class _AvlagaJagsaaltModalState extends State<_AvlagaJagsaaltModal> {
                   GestureDetector(
                     onTap: () {
                       setState(() {
-                        _filterIndex = (_filterIndex + 1) % 3;
+                        _sortMode = (_sortMode + 1) % 3;
                       });
                     },
                     child: Container(
                       height: 38.h,
                       padding: EdgeInsets.symmetric(horizontal: 10.w),
                       decoration: BoxDecoration(
-                        color: _filterIndex != 0
-                            ? (_filterIndex == 1
-                                ? const Color(0xFFEF4444).withValues(alpha: 0.12)
-                                : CircleDonutChart.orlogoColor.withValues(alpha: 0.12))
+                        color: _sortMode != 0
+                            ? CircleDonutChart.avlagaColor.withValues(alpha: 0.12)
                             : (isDark ? AppColors.darkBackground : const Color(0xFFF3F4F6)),
                         borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
-                          color: _filterIndex != 0
-                              ? (_filterIndex == 1 ? const Color(0xFFEF4444) : CircleDonutChart.orlogoColor)
+                          color: _sortMode != 0
+                              ? CircleDonutChart.avlagaColor
                               : context.borderColor,
                         ),
                       ),
@@ -1368,25 +1370,27 @@ class _AvlagaJagsaaltModalState extends State<_AvlagaJagsaaltModal> {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.filter_list_rounded,
+                            _sortMode == 1
+                                ? Icons.arrow_upward_rounded
+                                : (_sortMode == 2
+                                    ? Icons.arrow_downward_rounded
+                                    : Icons.swap_vert_rounded),
                             size: 16.sp,
-                            color: _filterIndex == 1
-                                ? const Color(0xFFEF4444)
-                                : (_filterIndex == 2
-                                    ? CircleDonutChart.orlogoColor
-                                    : context.textSecondaryColor),
+                            color: _sortMode != 0
+                                ? CircleDonutChart.avlagaColor
+                                : context.textSecondaryColor,
                           ),
                           SizedBox(width: 4.w),
                           Text(
-                            _filterIndex == 0 ? 'Бүгд' : (_filterIndex == 1 ? 'Хэтэрсэн' : 'Хэвийн'),
+                            _sortMode == 0
+                                ? 'Хоног'
+                                : (_sortMode == 1 ? 'Бага → Их' : 'Их → Бага'),
                             style: TextStyle(
                               fontSize: 11.5.sp,
                               fontWeight: FontWeight.w600,
-                              color: _filterIndex == 1
-                                  ? const Color(0xFFEF4444)
-                                  : (_filterIndex == 2
-                                      ? CircleDonutChart.orlogoColor
-                                      : context.textSecondaryColor),
+                              color: _sortMode != 0
+                                  ? CircleDonutChart.avlagaColor
+                                  : context.textSecondaryColor,
                             ),
                           ),
                         ],

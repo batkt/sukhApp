@@ -202,17 +202,18 @@ class _SideMenuState extends State<SideMenu> {
                 _buildMenuSection(
                   'Бусад',
                   [
-                    _buildNavTile(
-                      context,
-                      icon: Icons.cleaning_services_outlined,
-                      title: 'Цэвэрлэгээ',
-                      shineEsekh: _tseverlegeeShine,
-                      onTap: () {
-                        _tseverlegeeUzegdlee();
-                        Navigator.pop(context);
-                        context.push('/tseverlegee');
-                      },
-                    ),
+                    // Түр нуусан:
+                    // _buildNavTile(
+                    //   context,
+                    //   icon: Icons.cleaning_services_outlined,
+                    //   title: 'Цэвэрлэгээ',
+                    //   shineEsekh: _tseverlegeeShine,
+                    //   onTap: () {
+                    //     _tseverlegeeUzegdlee();
+                    //     Navigator.pop(context);
+                    //     context.push('/tseverlegee');
+                    //   },
+                    // ),
                     _buildNavTile(
                       context,
                       icon: Icons.cloud_done_outlined,
